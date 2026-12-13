@@ -702,7 +702,7 @@ class littlefin.core.SceneManager {
 + void recordDiscovery(AquaticSpecies)
 + boolean discovered(AquaticSpecies)
 + int discoveredCount()
-- void startSurfaceAmbience()
++ void startSurfaceAmbience()
 - void stopSurfaceAmbience()
 + void update(double)
 + void render()

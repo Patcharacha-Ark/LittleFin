@@ -1,0 +1,89 @@
+
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+group = 'littlefin'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+javafx {
+    version = '25.0.2'
+    modules = [
+            'javafx.controls',
+            'javafx.graphics',
+            'javafx.swing',
+            'javafx.media'
+    ]
+}
+
+application {
+    mainClass = 'littlefin.app.Main'
+
+    applicationDefaultJvmArgs = [
+            '--enable-native-access=ALL-UNNAMED,javafx.graphics'
+    ]
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Use a plain launcher to permit JavaFX on the classpath in a runnable JAR.
+tasks.register('fatJar', Jar) {
+    group = 'build'
+    description = 'Builds a standalone JAR for the current OS and architecture.'
+    archiveClassifier = 'all'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest { attributes 'Main-Class': 'littlefin.app.Launcher' }
+    dependsOn classes
+    from sourceSets.main.output
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    exclude 'module-info.class', 'META-INF/versions/**/module-info.class',
+            'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'META-INF/INDEX.LIST'
+}
+
+// JUnit 5 unit tests
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    systemProperty 'user.home', layout.buildDirectory.dir('littlefin-test-home').get().asFile.absolutePath
+    testLogging { events 'passed', 'failed', 'skipped' }
+}
+tasks.named('javadoc', Javadoc) {
+    source = sourceSets.main.allJava
+    classpath = sourceSets.main.compileClasspath
+    destinationDir = file("${projectDir}/docs")
+
+    options {
+        encoding = 'UTF-8'
+        charSet = 'UTF-8'
+        docEncoding = 'UTF-8'
+
+        memberLevel = JavadocMemberLevel.PRIVATE
+
+        author = true
+        version = true
+        use = true
+        splitIndex = true
+
+        windowTitle = 'LittleFin JavaDoc'
+        docTitle = 'LittleFin Documentation'
+    }
+}

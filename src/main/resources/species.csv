@@ -1,0 +1,46 @@
+name,habitat,category,asset_path,temperament,movement,time,size,speed,depth_min_fraction,depth_max_fraction,population,damage
+Pea Pufferfish,RIVER,fish,assets/sprites/fish/river/pea_puffer.gif,AGGRESSIVE,ERRATIC,DAY,65,90,.12,.48,5,10
+Celestial Pearl Danio,RIVER,fish,assets/sprites/fish/river/celestial_pearl_danio.gif,SKITTISH,SCHOOLING,MORNING,48,65,.08,.38,8,0
+Betta,RIVER,fish,assets/sprites/fish/river/betta.gif,AGGRESSIVE,HOVER,DAY,82,65,.06,.40,4,12
+Arowana,RIVER,fish,assets/sprites/fish/river/arowana.gif,AGGRESSIVE,SLOW_GLIDE,EVENING,180,92,.08,.44,2,22
+Dorado,RIVER,fish,assets/sprites/fish/river/dorado.gif,AGGRESSIVE,ERRATIC,DAY,150,145,.30,.70,3,20
+Arapaima,RIVER,fish,assets/sprites/fish/river/arapaima.gif,AGGRESSIVE,SLOW_GLIDE,EVENING,220,75,.40,.86,2,30
+Pale Chub,RIVER,fish,assets/sprites/fish/river/pale_chub.gif,SKITTISH,SCHOOLING,ALL_DAY,60,95,.12,.55,8,0
+Guppy,RIVER,fish,assets/sprites/fish/river/guppy.gif,PASSIVE,SCHOOLING,ALL_DAY,44,68,.06,.40,10,0
+Golden Trout,RIVER,fish,assets/sprites/fish/river/golden_trout.gif,SKITTISH,NORMAL,MORNING,105,110,.25,.65,4,0
+Sweetfish,RIVER,fish,assets/sprites/fish/river/sweetfish.gif,PASSIVE,NORMAL,DAY,72,90,.22,.70,5,0
+Rainbowfish,RIVER,fish,assets/sprites/fish/river/rainbowfish.gif,PASSIVE,SCHOOLING,DAY,72,85,.18,.60,6,0
+Neon Tetra,RIVER,fish,assets/sprites/fish/river/neon_tetra.gif,SKITTISH,SCHOOLING,ALL_DAY,42,72,.25,.64,12,0
+Dwarf Shrimp,RIVER,creature,assets/sprites/creature/river/dwarf_shrimp.gif,PASSIVE,BOTTOM_DWELLING,ALL_DAY,44,28,.88,.98,6,0
+Mitten Crab,RIVER,creature,assets/sprites/creature/river/mitten_crab.gif,PASSIVE,BOTTOM_DWELLING,NIGHT,92,38,.88,.98,4,0
+Golden Apple Snail,RIVER,creature,assets/sprites/creature/river/golden_apple_snail.gif,PASSIVE,BOTTOM_DWELLING,ALL_DAY,54,12,.88,.98,5,0
+Koi,POND,fish,assets/sprites/fish/pond/koi.gif,PASSIVE,SLOW_GLIDE,ALL_DAY,115,65,.10,.65,6,0
+Goldfish,POND,fish,assets/sprites/fish/pond/goldfish.gif,PASSIVE,NORMAL,ALL_DAY,70,58,.06,.50,8,0
+Goldfish Variant 2,POND,fish,assets/sprites/fish/pond/goldfish_variant_2.gif,PASSIVE,HOVER,DAY,76,45,.12,.55,5,0
+Goldfish Variant 3,POND,fish,assets/sprites/fish/pond/goldfish_variant_3.gif,PASSIVE,SLOW_GLIDE,EVENING,80,45,.18,.58,4,0
+Freshwater Pom-Pom Crab,POND,creature,assets/sprites/creature/pond/freshwater_pom_pom_crab.gif,AGGRESSIVE,BOTTOM_DWELLING,ALL_DAY,70,42,.86,.98,4,12
+Dwarf Crayfish,POND,creature,assets/sprites/creature/pond/dwarf_crayfish.gif,AGGRESSIVE,BOTTOM_DWELLING,NIGHT,78,48,.86,.98,4,15
+Pink Ramshorn Snail,POND,creature,assets/sprites/creature/pond/pink_ramshorn_snail.gif,PASSIVE,BOTTOM_DWELLING,ALL_DAY,44,10,.88,.98,5,0
+Balloon Molly,POND,fish,assets/sprites/fish/pond/balloon_molly.gif,PASSIVE,HOVER,DAY,62,52,.12,.60,6,0
+Rosy Barb,POND,fish,assets/sprites/fish/pond/rosy_barb.gif,SKITTISH,SCHOOLING,ALL_DAY,60,80,.20,.62,8,0
+Mickey Mouse Platy,POND,fish,assets/sprites/fish/pond/mickey_mouse_platy.gif,PASSIVE,SCHOOLING,DAY,55,65,.12,.55,6,0
+Honey Gourami,POND,fish,assets/sprites/fish/pond/honey_gourami.gif,PASSIVE,HOVER,MORNING,65,45,.08,.45,5,0
+White Cloud Minnow,POND,fish,assets/sprites/fish/pond/white_cloud_minnow.gif,SKITTISH,SCHOOLING,ALL_DAY,44,85,.15,.55,10,0
+Freshwater Angelfish,POND,fish,assets/sprites/fish/pond/freshwater_angelfish.gif,AGGRESSIVE,SLOW_GLIDE,DAY,112,65,.25,.75,4,15
+Pearl Gourami,POND,fish,assets/sprites/fish/pond/pearl_gourami.gif,AGGRESSIVE,HOVER,EVENING,95,68,.12,.55,4,14
+Flowerhorn Cichlid,POND,fish,assets/sprites/fish/pond/flowerhorn_cichlid.gif,AGGRESSIVE,ERRATIC,ALL_DAY,140,110,.35,.85,3,25
+Clownfish,SEA,fish,assets/sprites/fish/sea/clownfish.gif,PASSIVE,HOVER,ALL_DAY,65,50,.12,.55,7,0
+Surgeonfish,SEA,fish,assets/sprites/fish/sea/surgeonfish.gif,SKITTISH,SCHOOLING,DAY,90,100,.15,.65,7,0
+Butterflyfish,SEA,fish,assets/sprites/fish/sea/butterflyfish.gif,PASSIVE,NORMAL,DAY,88,65,.15,.65,6,0
+Harlequin Shrimp,SEA,creature,assets/sprites/creature/sea/harlequin_shrimp.gif,PASSIVE,BOTTOM_DWELLING,ALL_DAY,55,25,.88,.98,5,0
+Zebra Turkeyfish,SEA,fish,assets/sprites/fish/sea/zebra_turkeyfish.gif,AGGRESSIVE,HOVER,EVENING,130,60,.35,.85,3,22
+Ribbon Eel,SEA,fish,assets/sprites/fish/sea/ribbon_eel.gif,AGGRESSIVE,ERRATIC,NIGHT,150,85,.50,.88,3,20
+Longnose Hawkfish,SEA,fish,assets/sprites/fish/sea/longnose_hawkfish.gif,PASSIVE,HOVER,DAY,80,48,.42,.82,4,0
+Umbrella Octopus,SEA,creature,assets/sprites/creature/sea/umbrella_octopus.gif,PASSIVE,SLOW_GLIDE,NIGHT,95,35,.65,.90,3,0
+Napoleon Fish,SEA,fish,assets/sprites/fish/sea/napoleon_fish.gif,AGGRESSIVE,SLOW_GLIDE,DAY,210,85,.25,.75,2,28
+Sea Star,SEA,creature,assets/sprites/creature/sea/sea_star.gif,PASSIVE,BOTTOM_DWELLING,ALL_DAY,66,8,.88,.98,5,0
+Seahorse,SEA,fish,assets/sprites/fish/sea/seahorse.gif,PASSIVE,HOVER,ALL_DAY,65,32,.25,.70,5,0
+Sea Urchin,SEA,creature,assets/sprites/creature/sea/sea_urchin.gif,AGGRESSIVE,BOTTOM_DWELLING,ALL_DAY,60,10,.88,.98,5,12
+Sea Anemone,SEA,creature,assets/sprites/creature/sea/sea_anemone.gif,PASSIVE,STATIONARY,ALL_DAY,82,0,.88,.98,5,0
+Scallop,SEA,creature,assets/sprites/creature/sea/scallop.gif,PASSIVE,STATIONARY,ALL_DAY,62,0,.88,.98,5,0
+Spider Crab,SEA,creature,assets/sprites/creature/sea/spider_crab.gif,AGGRESSIVE,BOTTOM_DWELLING,NIGHT,155,45,.88,.98,3,25

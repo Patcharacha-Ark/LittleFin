@@ -1,0 +1,14 @@
+package littlefin.aquarium;
+import java.io.*;import java.util.*;import static littlefin.aquarium.Catalog.*;
+public final class Tank implements Serializable {
+ public enum Substrate { NATURAL_SAND, WHITE_SAND, AQUASOIL, BLACK_GRAVEL, RIVER_GRAVEL, CORAL_SAND; public boolean compatible(Water w){return switch(this){case AQUASOIL,RIVER_GRAVEL->w==Water.FRESHWATER;case CORAL_SAND->w==Water.SALTWATER;default->true;};} }
+ public static class ObjectInTank implements Serializable { public String id; public double x,y,scale=1,rotation,health=100,phase;public boolean flip,grounded; public Layer layer; public ObjectInTank(String id,double x,double y,Layer l,boolean ground){this.id=id;this.x=x;this.y=y;layer=l;grounded=ground;phase=Math.random()*6.28;flip=Math.random()<.5;} }
+ public Size size; public Water water; public Substrate substrate=Substrate.NATURAL_SAND;public double[] sand=new double[48]; public ArrayList<ObjectInTank> objects=new ArrayList<>();
+ public Tank(Size s,Water w){size=s;water=w;Arrays.fill(sand,0);}
+ public double ground(double x,Layer l){int i=Math.min(47,Math.max(0,(int)(x/size.w*48)));return size.h-sand[i]-(l==Layer.BACK?12:l==Layer.MIDDLE?6:0);}
+ public int used(Catalog c,Kind k){return objects.stream().map(o->c.items.get(o.id)).filter(Objects::nonNull).filter(i->i.kind()==k).mapToInt(i->i.animal()?i.space():1).sum();}
+ public String canAdd(Item i,Catalog c){if(i.animal()&&!i.compatible(water))return "Wrong water type";if(i.kind()==Kind.FISH&&used(c,Kind.FISH)+i.space()>size.fish)return "Fish capacity full";if(i.kind()==Kind.CREATURE&&used(c,Kind.CREATURE)+i.space()>size.creature)return "Creature capacity full";if(!i.animal()&&used(c,Kind.PLANT)+used(c,Kind.DECOR)>=size.decor)return "Decoration capacity full";return "";}
+ public boolean changeWater(Water w,Catalog c){if(objects.stream().map(o->c.items.get(o.id)).anyMatch(i->i.animal()&&!i.compatible(w)))return false;water=w;if(!substrate.compatible(w))substrate=Substrate.NATURAL_SAND;return true;}
+ public void tick(Catalog c,double dt){for(var o:objects){Item i=c.items.get(o.id);if(i.living()&&o.health>0)o.health=Math.max(0,Math.min(100,o.health+(i.compatible(water)?2:-5)*dt));if(!i.animal()||o.health<=0)continue;o.phase+=dt;double v=i.speed();switch(i.movement()){case "STATIONARY"->v=0;case "HOVER"->v*=.35;case "ERRATIC"->v*=.8+.5*Math.sin(o.phase*3);case "BOTTOM_DWELLING"->v*=.5;default->{}}double margin=Math.min(size.w/2.0,i.w()*o.scale/2);o.x+=(o.flip?-1:1)*v*dt;if(o.x<margin){o.x=margin;o.flip=false;}if(o.x>size.w-margin){o.x=size.w-margin;o.flip=true;}if(o.grounded)o.y=ground(o.x,o.layer);else{o.y+=Math.sin(o.phase*1.8)*12*dt;double top=Math.min(i.h()/2.0,size.h/2.0);o.y=Math.max(top,Math.min(o.y,ground(o.x,o.layer)-top));}}}
+ public void sculpt(double x,double amount){int i=Math.min(47,Math.max(0,(int)(x/size.w*48)));for(int j=Math.max(0,i-2);j<=Math.min(47,i+2);j++)sand[j]=Math.max(0,Math.min(size.h*.35,sand[j]+amount/(1+Math.abs(i-j))));}
+}

@@ -1,0 +1,1071 @@
+@startuml
+class littlefin.aquatic.NetProjectile {
++ {static} double SPEED
++ {static} double RANGE
++ double x
++ double y
++ double previousX
++ double previousY
++ double remaining
++ double dx
++ double dy
++ <<Create>> NetProjectile(double,double,int)
++ void update(double)
++ double hitParameter(double,double,double)
+}
+
+
+class littlefin.scene.SurfaceScene {
+- SceneManager manager
+- InputManager input
+- Boat boat
+- Camera camera
+- ParallaxBackground background
+- Location location
+- ParallaxBackground[] locationPreviews
+- double jump
+- double time
+- boolean showStorage
+- int selectedIndex
+- String storageMessage
+- boolean showLocationMap
+- boolean mapTriggered
+- int selectedLocation
+- Location[] locations
+- AquapediaUI aquapedia
++ <<Create>> SurfaceScene(SceneManager,InputManager,Boat,Location)
+- void startSurfaceAmbience()
+- void stopSurfaceAmbience()
++ void update(double)
+- void updateLocationMap()
+- void updateStorage()
+- List<AquaticSpecies> divingSpecies()
++ void render(GraphicsContext)
+- void drawLocationMap(GraphicsContext)
+- void drawStorage(GraphicsContext)
+}
+
+
+class littlefin.config.GameConfigTest {
+~ void clampBoundsAndInterior()
+}
+
+class littlefin.app.GameSave {
+- {static} Path PATH
+- <<Create>> GameSave()
++ {static} boolean hasProgress()
++ {static} boolean exists()
++ {static} Properties load()
++ {static} void save(Properties)
++ {static} void backupAndReset()
+}
+
+
+class littlefin.entity.BoatTest {
+~ void movesAndClamps()
+}
+
+class littlefin.aquatic.CatchBoxTest {
+~ void emptyBox()
+~ void capacityAndRepeatedSpecies()
+~ void removeAndClear()
+~ void snapshotIsReadOnlyAndIndependent()
+~ void restoreRejectsInvalidDataWithoutChangingBox()
+}
+
+class littlefin.app.Launcher {
+- <<Create>> Launcher()
++ {static} void main(String[])
+}
+
+class littlefin.graphics.Camera {
+- double width
+- double height
++ double x
++ double y
++ <<Create>> Camera(double,double)
++ void snap(double,double)
++ void follow(double,double,double)
+}
+
+
+class littlefin.entity.Player {
+- double x
+- double y
+- int direction
+- boolean moving
+- {static} double PLAYER_MARGIN
++ <<Create>> Player(double,double)
++ double getX()
++ double getY()
++ int getDirection()
++ boolean isMoving()
++ void setPosition(double,double)
++ void setDirection(int)
++ void setMoving(boolean)
++ void update(int,int,double)
+}
+
+
+class littlefin.aquatic.HandNet {
++ WeaponType type()
++ double cooldown()
++ void use(DiveSession,Player)
+}
+
+class littlefin.aquatic.AquaticManager {
+- {static} double WORLD_WIDTH
+- {static} double SEABED_Y
+- List<AquaticEntity> entities
++ <<Create>> AquaticManager(Location,ActiveTime,boolean,double,Function<AquaticSpecies,ActiveTime>)
++ List<AquaticEntity> entities()
++ void update(double,Player,DiveOxygen)
++ void render(GraphicsContext,Camera)
+}
+
+
+enum littlefin.aquatic.Movement {
++  NORMAL
++  SCHOOLING
++  ERRATIC
++  SLOW_GLIDE
++  BOTTOM_DWELLING
++  STATIONARY
++  HOVER
+}
+
+class littlefin.aquatic.Creature {
++ <<Create>> Creature(AquaticSpecies,double,double,double)
++ void update(double,Player,DiveOxygen)
+}
+
+class littlefin.aquarium.RoomController {
+- Set<KeyCode> keys
+- double playerX
+- double velocityX
+- boolean walking
+- int facing
+- {static} double WALK_SPEED
+- {static} double ACCEL
+- {static} double MIN_X
+~ void press(KeyCode)
+~ void release(KeyCode)
+~ void clearKeys()
+~ double getX()
+~ double getY()
+~ boolean isWalking()
+~ boolean isRunning()
+~ int getFacing()
+- boolean down(KeyCode,KeyCode)
+~ void stop()
+~ void update(double)
+}
+
+
+class littlefin.app.GameSaveTest {
+~ void roundTripBackupAndReset()
+}
+
+interface littlefin.aquatic.Tankable {
+~ int getTankSpace()
+}
+
+class littlefin.aquatic.Fish {
++ <<Create>> Fish(AquaticSpecies,double,double,double)
++ void update(double,Player,DiveOxygen)
+}
+
+class littlefin.aquarium.Tank {
+- {static} long serialVersionUID
+- {static} int SAND_COLUMNS
+- {static} double MAX_SAND_FRACTION
+- Size size
+- Water water
+- Substrate substrate
+- double[] sand
+- ArrayList<ObjectInTank> objects
++ <<Create>> Tank(Size,Water)
++ Size getSize()
++ Water getWater()
++ Substrate getSubstrate()
++ int getSandColumnCount()
++ double getSandHeight(int)
++ double[] getSand()
++ List<ObjectInTank> getObjects()
++ void addObject(ObjectInTank)
++ void removeObject(ObjectInTank)
++ void swapObjects(int,int)
++ void setSubstrate(Substrate)
+- int sandColumn(double)
++ double ground(double,Layer)
++ int used(Catalog,Kind)
++ String canAdd(Item,Catalog)
++ boolean changeWater(Water,Catalog)
++ void tick(Catalog,double)
++ void sculpt(double,double)
+}
+
+
+enum littlefin.aquarium.Substrate {
++  NATURAL_SAND
++  WHITE_SAND
++  AQUASOIL
++  BLACK_GRAVEL
++  RIVER_GRAVEL
++  CORAL_SAND
++ boolean compatible(Water)
+}
+
+
+class littlefin.aquarium.Tank$ObjectInTank {
+- {static} long serialVersionUID
++ String id
++ double x
++ boolean flip
++ Layer layer
++ <<Create>> ObjectInTank(String,double,double,Layer,boolean)
+}
+
+
+class littlefin.aquarium.Sprites {
+- Map<String,Image> cache
++ Image get(String)
+}
+
+
+class littlefin.graphics.FadeTransitionTest {
+~ void callbackRunsOnceAtFullOpacity()
+~ void ignoresOverlappingStart()
+}
+
+class littlefin.aquatic.CatchBox {
+- int capacity
+- EnumMap<AquaticSpecies,Integer> items
++ <<Create>> CatchBox(int)
++ int capacity()
++ int size()
++ int count(AquaticSpecies)
++ boolean add(AquaticSpecies)
++ boolean remove(AquaticSpecies)
++ void clear()
++ void restoreItems(Map<AquaticSpecies,Integer>)
++ Map<AquaticSpecies,Integer> items()
+}
+
+
+class littlefin.core.InputManager {
+- EnumSet<KeyCode> held
+- EnumSet<KeyCode> pressed
+- double mouseX
+- double mouseY
+- boolean mouseClicked
++ <<Create>> InputManager(Scene)
++ <<Create>> InputManager(Scene,Canvas)
++ <<Create>> InputManager(javafx.scene.Node,Canvas)
++ boolean down(KeyCode)
++ boolean tap(KeyCode)
++ int horizontal()
++ int vertical()
++ double mouseX()
++ double mouseY()
++ boolean mouseClicked()
++ void clearMouseClick()
++ void endFrame()
++ void clear()
+}
+
+
+interface littlefin.aquatic.Catchable {
+~ boolean canBeCaughtBy(WeaponType)
+~ boolean isCaught()
+~ void capture()
+}
+
+class littlefin.graphics.Assets {
+- {static} Map<String,Image> CACHE
+- <<Create>> Assets()
++ {static} Image image(String)
+}
+
+
+class littlefin.aquarium.AquariumEditorController {
+- Catalog catalog
+~ <<Create>> AquariumEditorController(Catalog)
+~ ObjectInTank hitTest(Tank,double,double)
+~ ObjectInTank place(Tank,Item,double,double,Layer,CatchBox,AquaticSpecies)
+~ void move(Tank,ObjectInTank,double,double)
+}
+
+
+class littlefin.graphics.Hud {
+- <<Create>> Hud()
++ {static} void draw(GraphicsContext,String,String,String,boolean)
+}
+
+class littlefin.graphics.SpriteAnimation {
+- Image sheet
+- int size
+- int frames
+- int rows
+- double fps
+- double time
++ <<Create>> SpriteAnimation(Image,int,int,int,double)
++ boolean available()
++ void update(double,boolean)
++ void draw(GraphicsContext,int,double,double,double,double)
+}
+
+
+class littlefin.graphics.AquapediaUI {
+- SceneManager manager
+- InputManager input
+- boolean open
+- Location selectedLocation
+- AquaticSpecies selectedSpecies
+- int page
+- {static} double BUTTON_X
+- {static} double BUTTON_Y
+- {static} double BUTTON_W
+- {static} double BUTTON_H
+- {static} double PANEL_X
+- {static} double PANEL_Y
+- {static} double PANEL_W
+- {static} double PANEL_H
+- {static} int ITEMS_PER_PAGE
+- {static} double ROW_H
+- {static} double LEFT_X
+- {static} double DETAIL_X
+- {static} Color PANEL_COLOR
++ <<Create>> AquapediaUI(SceneManager,InputManager)
++ boolean isOpen()
++ void close()
++ void update(boolean)
+- void selectLocation(Location)
+- List<AquaticSpecies> getSpecies()
+- boolean inside(double,double,double,double,double,double)
++ void render(GraphicsContext)
++ void renderSurfaceTimeSelector(GraphicsContext)
+- void drawAquapediaButton(GraphicsContext)
+- void drawTimeButton(GraphicsContext,double,double,String,ActiveTime)
+- void drawWindow(GraphicsContext)
+- void drawTab(GraphicsContext,Location,double,String)
+- void drawSpeciesList(GraphicsContext)
+- void drawPageButton(GraphicsContext,double,double,String)
+- void drawSelectedSpecies(GraphicsContext)
+- void drawInfoLine(GraphicsContext,String,String,double)
+}
+
+
+class littlefin.aquarium.RoomControllerTest {
+~ void walkAndStop()
+~ void sprintFasterThanWalk()
+~ void roomBounds()
+}
+
+class littlefin.aquatic.NetGun {
++ WeaponType type()
++ double cooldown()
++ void use(DiveSession,Player)
+}
+
+class littlefin.aquatic.WeaponTest {
+~ void weaponTypesAndCooldowns()
+}
+
+enum littlefin.world.Location {
++  POND
++  RIVER
++  SEA
++  HOME
++ String folder
+~ <<Create>> Location(String)
+}
+
+
+class littlefin.aquarium.AquariumHistory {
+- {static} int LIMIT
+- Deque<Snapshot> undo
+- Deque<Snapshot> redo
+- Snapshot snapshot(Tank[],CatchBox)
+~ void checkpoint(Tank[],CatchBox)
+~ Tank[] restore(boolean,Tank[],CatchBox)
+~ void clear()
+}
+
+
+class littlefin.aquarium.AquariumHistory$Snapshot {
+- byte[] tanks
+- Map<AquaticSpecies,Integer> inventory
+- <<Create>> Snapshot(byte[],Map<AquaticSpecies,Integer>)
++ byte[] tanks()
++ Map<AquaticSpecies,Integer> inventory()
+}
+
+
+class littlefin.app.TitleScreen {
++ <<Create>> TitleScreen(Stage,Runnable,Runnable)
+- Button button(String,String)
+}
+
+interface littlefin.aquatic.Weapon {
+~ WeaponType type()
+~ double cooldown()
+~ void use(DiveSession,Player)
+}
+
+abstract class littlefin.aquatic.AquaticEntity {
+- {static} double WORLD_WIDTH
+- {static} double SEABED_Y
++ AquaticSpecies species
+# double x
+# double y
+# double homeY
+# double age
+# double vx
+# double vy
+# boolean right
+- boolean caught
+- Image sprite
+# double phase
+# <<Create>> AquaticEntity(AquaticSpecies,double,double,double)
+- boolean isGrounded()
+- double groundCenterY()
++ double x()
++ double y()
++ double radius()
++ double distance(double,double)
++ boolean isCaught()
++ void capture()
++ boolean canBeCaughtBy(WeaponType)
++ int getTankSpace()
++ {abstract}void update(double,Player,DiveOxygen)
+# void move(double,Player,DiveOxygen,boolean)
++ void render(GraphicsContext,Camera)
+}
+
+
+class littlefin.entity.PlayerTest {
+~ void idle()
+~ void diagonalSpeedIsNormalized()
+~ void movementAndSetterRespectBounds()
+~ void directionWraps()
+}
+
+class littlefin.core.GameLoop {
+- SceneManager manager
+- InputManager input
+- long last
++ <<Create>> GameLoop(SceneManager,InputManager)
++ void handle(long)
+}
+
+
+class littlefin.audio.SoundManager {
+- {static} Map<String,AudioClip> sounds
+- {static} Set<String> loopingSounds
+- {static} double volume
+- <<Create>> SoundManager()
++ {static} void loadAll()
+- {static} void load(String,String)
++ {static} void play(String)
++ {static} void stop(String)
++ {static} void loop(String)
++ {static} void setVolume(double)
++ {static} void stopAll()
+}
+
+
+class littlefin.aquarium.Catalog {
++ Map<String,Item> items
++ <<Create>> Catalog()
+- void loadSpecies()
+- void plant(String,String,int,int,Layer,Water)
+- void decor(String,String,int,int)
+}
+
+
+enum littlefin.aquarium.Water {
++  FRESHWATER
++  SALTWATER
++  ANY
+}
+
+enum littlefin.aquarium.Kind {
++  PLANT
++  DECOR
++  FISH
++  CREATURE
+}
+
+enum littlefin.aquarium.Layer {
++  BACK
++  MIDDLE
++  FRONT
+}
+
+enum littlefin.aquarium.Size {
++  SMALL
++  MEDIUM
++  LARGE
++ int w
+~ <<Create>> Size(int,int,int,int,int,int)
+}
+
+
+class littlefin.aquarium.Catalog$Item {
+- String id
+- String name
+- Kind kind
+- Water water
+- int w
+- int h
+- Layer layer
+- String path
+- String movement
+- double speed
+- int space
++ <<Create>> Item(String,String,Kind,Water,int,int,Layer,String,String,double,int)
++ boolean living()
++ boolean animal()
++ boolean compatible(Water)
++ String path()
++ double speed()
++ String id()
++ int w()
++ Layer layer()
++ String movement()
++ int h()
++ Water water()
++ String name()
++ Kind kind()
++ int space()
+}
+
+
+enum littlefin.aquatic.ActiveTime {
++  DAY
++  NIGHT
++  ALL_DAY
++ boolean matches(ActiveTime)
+}
+
+
+enum littlefin.aquatic.AquaticSpecies {
++  PEA_PUFFER
++  CELESTIAL_PEARL_DANIO
++  BETTA
++  AROWANA
++  DORADO
++  ARAPAIMA
++  PALE_CHUB
++  GUPPY
++  GOLDEN_TROUT
++  SWEETFISH
++  RAINBOWFISH
++  NEON_TETRA
++  DWARF_SHRIMP
++  MITTEN_CRAB
++  GOLDEN_APPLE_SNAIL
++  KOI
++  GOLDFISH
++  GOLDFISH_VARIANT_2
++  GOLDFISH_VARIANT_3
++  FRESHWATER_POM_POM_CRAB
++  DWARF_CRAYFISH
++  PINK_RAMSHORN_SNAIL
++  BALLOON_MOLLY
++  ROSY_BARB
++  MICKEY_MOUSE_PLATY
++  HONEY_GOURAMI
++  WHITE_CLOUD_MINNOW
++  FRESHWATER_ANGELFISH
++  PEARL_GOURAMI
++  FLOWERHORN_CICHLID
++  CLOWNFISH
++  SURGEONFISH
++  BUTTERFLYFISH
++  HARLEQUIN_SHRIMP
++  ZEBRA_TURKEYFISH
++  RIBBON_EEL
++  LONGNOSE_HAWKFISH
++  UMBRELLA_OCTOPUS
++  NAPOLEON_FISH
++  SEA_STAR
++  SEAHORSE
++  SEA_URCHIN
++  SEA_ANEMONE
++  SCALLOP
++  SPIDER_CRAB
++ String displayName
++ Location habitat
++ boolean creature
++ Temperament temperament
++ Movement movement
++ ActiveTime activeTime
++ double size
++ double speed
++ double minDepth
++ double maxDepth
++ int population
++ int damage
+~ <<Create>> AquaticSpecies(String,Location,boolean,Temperament,Movement,ActiveTime,double,double,double,double,int,int)
++ String spritePath()
++ WeaponType requiredWeapon()
+}
+
+
+class littlefin.aquarium.CatalogTest {
+~ void catalogCounts()
+~ void itemClassification()
+~ void tankSizesIncreaseCapacity()
+}
+
+class littlefin.graphics.FadeTransition {
+- int phase
+- double alpha
+- Runnable swap
++ boolean active()
++ double alpha()
++ void start(Runnable)
++ void update(double)
+}
+
+
+class littlefin.aquarium.Store {
++ {static} Path PATH
+- {static} int TANK_COUNT
+- <<Create>> Store()
++ {static} byte[] snapshot(Tank[])
++ {static} Tank[] restore(byte[])
++ {static} void save(Tank[])
++ {static} Tank[] load()
+}
+
+
+class littlefin.aquarium.AquariumHistoryTest {
+~ void undoRedoConservesFish()
+~ void newEditClearsRedo()
+~ void emptyAndClearedHistory()
+~ void historyLimit()
+}
+
+class littlefin.graphics.CameraTest {
+~ void snapToCenter()
+~ void clampsAtEdges()
+~ void smoothFollow()
+}
+
+class littlefin.aquatic.DiveOxygen {
++ {static} int MAX_OXYGEN
+- double oxygen
+- double immunity
+- {static} double OXYGEN_DRAIN_RATE
++ int oxygen()
++ void update(double)
++ boolean hit(int)
++ boolean dead()
++ void refill()
+}
+
+
+enum littlefin.aquatic.WeaponType {
++  HAND_NET
++  NET_GUN
+}
+
+class littlefin.core.SceneManager {
+- GraphicsContext g
+- InputManager input
+- Boat boat
+- Location location
+- FadeTransition fade
+- GameView current
+- Runnable homeAction
+- boolean debug
+- CatchBox catchBox
+- CatchBox boatBox
+- ActiveTime diveTime
+- EnumMap<AquaticSpecies,ActiveTime> speciesTimes
+- EnumSet<AquaticSpecies> discoveredSpecies
++ <<Create>> SceneManager(GraphicsContext,InputManager)
++ void setHomeAction(Runnable)
+- void initializeAquapedia()
++ boolean debug()
++ void dive()
++ void surface()
++ void travelTo(Location)
++ ActiveTime appearanceTime(AquaticSpecies)
++ ActiveTime getSpeciesTime(AquaticSpecies)
++ void setAppearanceTime(AquaticSpecies,ActiveTime)
++ ActiveTime activeTime()
++ void setActiveTime(ActiveTime)
++ void recordDiscovery(AquaticSpecies)
++ boolean discovered(AquaticSpecies)
++ int discoveredCount()
+- void startSurfaceAmbience()
+- void stopSurfaceAmbience()
++ void update(double)
++ void render()
++ CatchBox catchBox()
++ CatchBox boatBox()
++ boolean transferOne(AquaticSpecies)
++ boolean releaseOne(AquaticSpecies)
++ java.util.Properties saveProgress()
++ void loadProgress(java.util.Properties)
+}
+
+
+enum littlefin.aquatic.Temperament {
++  PASSIVE
++  SKITTISH
++  AGGRESSIVE
+}
+
+class littlefin.aquatic.DiveSession {
+- {static} double HAND_NET_OFFSET
+- {static} double HAND_NET_RANGE
+- {static} double NET_HIT_PADDING
++ {static} boolean TEST_ALL_TIMES
+- AquaticManager aquatic
+- CatchBox box
+- DiveOxygen health
+- List<NetProjectile> shots
+- Weapon hand
+- Weapon gun
+- Weapon selected
+- ActiveTime activeTime
+- double cooldown
+- double noticeTime
+- double swingTime
+- double swingX
+- double swingY
+- String notice
+- boolean showBox
+- Consumer<AquaticSpecies> discoveryRecorder
++ <<Create>> DiveSession(Location,double,CatchBox,ActiveTime,Function<AquaticSpecies,ActiveTime>,Consumer<AquaticSpecies>)
++ boolean dead()
++ int oxygen()
++ void update(double,Player,InputManager)
++ void swing(Player)
++ void shoot(Player)
+- void tryCapture(AquaticEntity,WeaponType)
+- void message(String)
+- void renderCatchMessage(GraphicsContext,Camera,Player)
++ void renderWorld(GraphicsContext,Camera)
++ void renderEffects(GraphicsContext,Camera,Player)
++ void renderHud(GraphicsContext)
+}
+
+
+class littlefin.config.GameConfig {
++ {static} int WIDTH
++ {static} int HEIGHT
++ {static} int WORLD_WIDTH
++ {static} int SURFACE_HEIGHT
++ {static} int UNDERWATER_HEIGHT
++ {static} int WATERLINE
++ {static} int LAKEBED
++ {static} double BOAT_OFFSET_Y
++ {static} double BOAT_Y
++ {static} double BOAT_SPEED
++ {static} double SWIM_SPEED
++ {static} double FADE_SECONDS
++ {static} double SPAWN_DEPTH
++ {static} double RETURN_DEPTH
+- <<Create>> GameConfig()
++ {static} double clamp(double,double,double)
+}
+
+
+class littlefin.aquatic.ActiveTimeTest {
+~ void matchesDayAndNight()
+}
+
+class littlefin.aquarium.StoreTest {
+~ void snapshotRoundTripAndIndependence()
+~ void rejectsCorruptSnapshot()
+~ void rejectsInvalidTankCount()
+}
+
+class littlefin.aquatic.AquaticSpeciesTest {
+~ void habitatCounts()
+~ void weaponMatchesTemperament()
+~ void validDepthAndPopulation()
+~ void spritePathMatchesCategory()
+}
+
+class littlefin.entity.Boat {
++ {static} double DRAW_WIDTH
++ double x
++ int facing
+- boolean paddlingSoundPlaying
++ void update(int,double)
++ void stopPaddlingSound()
+}
+
+
+class littlefin.aquarium.AquariumApp {
+- Runnable returnToBoat
+- CatchBox boatBox
+- AnimationTimer timer
+- javafx.beans.value.ChangeListener<Boolean> focusListener
+- boolean room
+- boolean creatingTank
+- boolean tankAmbiencePlaying
+- RoomController roomController
+- double mouseX
+- double mouseY
+- {static} double AVATAR_SIZE
+- {static} double BASE_SPRITE_SIZE
+- {static} String[] DIRECTIONS
+- HBox cards
+- HBox roomTop
+- FlowPane editorTop
+- VBox tray
+- ScrollPane sideScroll
+- ScrollPane catalogScroll
+- Catalog catalog
+- Sprites sprites
+- AquariumRenderer renderer
+- AquariumEditorController editor
+- Tank[] tanks
+- int slot
+- ObjectInTank selected
+- Item pending
+- AquaticSpecies pendingBoatSpecies
+- Layer activeLayer
+- String tool
+- boolean relax
+- boolean dragging
+- double dragX
+- double dragY
+- double clock
+- AquariumHistory editHistory
+- Canvas canvas
+- BorderPane root
+- VBox side
+- HBox top
+- HBox bottom
+- Label status
+- Label counts
+- ComboBox<Water> water
+- ComboBox<Substrate> substrate
+- ComboBox<Layer> layer
+- ComboBox<Kind> category
+- ListView<Item> list
+- TextField search
+- Slider scale
+- Slider rotation
+- boolean syncing
+- double ox
+- double oy
+- double z
+- Stage stage
++ void setCatchBox(CatchBox)
++ void clearMovement()
++ BorderPane createEmbeddedView(Stage)
++ void setReturnToBoat(Runnable)
++ void closeAquarium()
+- void startTankAmbience()
+- void stopTankAmbience()
++ void stop()
+- Tank tank()
+- void note(String)
+- Button button(String,Runnable)
++ void start(Stage)
+- void initializeView(Stage)
+- String normalizeAssetPath(String)
+- boolean sameSpeciesPath(Item,AquaticSpecies)
+- AquaticSpecies findBoatSpecies(Item)
+- int boatBoxCount(Item)
+- void openBoatBox()
+- void chooseTankForSpecies(AquaticSpecies)
+- void setTool(String)
+- void pickCategory(Kind)
+- void filter()
+- void choose()
+- void choose(Item)
+- void newTank()
+- void sync()
+- void syncSelection()
+- void checkpoint()
+- void history(boolean)
+- void edit(Runnable)
+- void delete()
+- void reorder(int)
+- void save()
+- void toggleRelax()
+- void screenshot()
+- double clamp(double,double,double)
+- void press(double,double)
+- void drag(double,double)
+- void render()
+- void showRoom()
+- void openTank(int)
+- void enterEditor()
+- double tableX(int)
+- double roomScale()
+- void roomClick(double,double)
+- Avatar findAvatar(String,int)
+- Avatar roomAvatar()
+- void renderRoom()
++ {static} void main(String[])
+}
+
+
+class littlefin.aquarium.AquariumApp$Avatar {
+- Image image
+- boolean flip
+- <<Create>> Avatar(Image,boolean)
++ boolean flip()
++ Image image()
+}
+
+
+class littlefin.aquarium.TankTest {
+- Catalog catalog
+- Tank tank
+- Item item(String)
+- Item fish(Water)
+- ObjectInTank object(Item)
+~ void sandClampsAndCannotBeMutatedExternally()
+~ void layerGroundOffsets()
+~ void rejectsWrongWaterAndFullFishCapacity()
+~ void waterChangeRejectsIncompatibleAnimal()
+~ void substrateCompatibilityAndReset()
+~ void wrongWaterPlantLosesHealth()
+~ void compatiblePlantRecovers()
+~ void objectListIsReadOnly()
+~ void decorationCapacity()
+}
+
+
+class littlefin.aquatic.DiveOxygenTest {
+~ void drainsOverTime()
+~ void depletionAndRefill()
+~ void damageAndImmunity()
+~ void damageCannotGoBelowZero()
+}
+
+class littlefin.app.Main {
+- GameLoop loop
+- SceneManager manager
+- boolean started
+- javafx.animation.Timeline autosave
+- AquariumApp aquarium
+- boolean transitioning
+- FadeTransition transition
++ void start(Stage)
+- void fade(Region,Runnable)
++ void stop()
+- void saveProgress()
++ {static} void main(String[])
+}
+
+
+class littlefin.aquarium.AquariumEditorControllerTest {
+~ void placementConsumesInventoryOnlyOnSuccess()
+~ void wrongWaterDoesNotConsumeFish()
+~ void moveClampsToTank()
+}
+
+class littlefin.graphics.ParallaxBackground {
+- boolean underwater
+- boolean riverSurface
+- Location location
+- Image homeImage
+- Image[] riverLayers
+- {static} double[] RIVER_FACTORS
+- Image[] layers
+- double[] factors
+- double[] layerScales
+- double[] layerOffsetsX
+- double[] layerOffsetsY
++ <<Create>> ParallaxBackground(Location,boolean)
++ void draw(GraphicsContext,Camera)
++ void draw(GraphicsContext,Camera,ActiveTime)
+- void drawHome(GraphicsContext)
+- Color getWaterColor(boolean)
+- void drawRiverLayer(GraphicsContext,Camera,int)
++ void drawForeground(GraphicsContext,Camera,ActiveTime)
+- void drawLayer(GraphicsContext,Image,int,double,double)
+- void drawSurface(GraphicsContext,int,boolean)
+- void drawTrees(GraphicsContext,int,int)
+- void drawUnder(GraphicsContext,int,boolean)
++ void drawPreview(GraphicsContext,double,double,double,double,ActiveTime)
+}
+
+
+class littlefin.aquatic.NetProjectileTest {
+~ void rangeIsLimited()
+~ void detectsCollisionAlongPath()
+~ void initialOverlapAndStationaryMiss()
+~ void directionDown()
+}
+
+class littlefin.scene.UnderwaterScene {
+- SceneManager manager
+- InputManager input
+- Player player
+- Location location
+- Camera camera
+- ParallaxBackground background
+- DiveSession dive
+- AquapediaUI aquapedia
+- {static} double PLAYER_SIZE
+- {static} double PLAYER_OFFSET_X
+- {static} double PLAYER_OFFSET_Y
+- double time
+- double oxygenWarningTimer
+- boolean oxygenWarningShown
+- Image[] swimAnimations
+- Image idleAnimation
++ <<Create>> UnderwaterScene(SceneManager,InputManager,double,Location)
++ void update(double)
++ void render(GraphicsContext)
+- void drawOxygenWarning(GraphicsContext)
+- boolean valid(Image)
+- void drawPlayer(GraphicsContext)
+}
+
+
+class littlefin.aquarium.AquariumRenderer {
+- Catalog catalog
+- Sprites sprites
+~ <<Create>> AquariumRenderer(Catalog,Sprites)
+~ {static} double depth(ObjectInTank)
+~ {static} double drawW(ObjectInTank,Item)
+~ {static} double drawH(ObjectInTank,Item)
+~ {static} double cy(Tank,ObjectInTank,Item)
+~ void drawSand(GraphicsContext,Tank)
+~ void drawObject(GraphicsContext,Tank,ObjectInTank,ObjectInTank,boolean)
+~ void fallback(GraphicsContext,Item,double,double,ObjectInTank)
+}
+
+
+interface littlefin.scene.GameView {
+~ void update(double)
+~ void render(GraphicsContext)
+}
+
+
+
+littlefin.scene.GameView <|.. littlefin.scene.SurfaceScene
+littlefin.aquatic.Weapon <|.. littlefin.aquatic.HandNet
+littlefin.aquatic.AquaticEntity <|-- littlefin.aquatic.Creature
+littlefin.aquatic.AquaticEntity <|-- littlefin.aquatic.Fish
+java.io.Serializable <|.. littlefin.aquarium.Tank
+littlefin.aquarium.Tank +.. littlefin.aquarium.Tank$ObjectInTank
+littlefin.aquarium.Serializable <|.. littlefin.aquarium.Tank$ObjectInTank
+littlefin.aquatic.Weapon <|.. littlefin.aquatic.NetGun
+littlefin.aquarium.AquariumHistory +.. littlefin.aquarium.AquariumHistory$Snapshot
+javafx.scene.layout.StackPane <|-- littlefin.app.TitleScreen
+littlefin.aquatic.Catchable <|.. littlefin.aquatic.AquaticEntity
+littlefin.aquatic.Tankable <|.. littlefin.aquatic.AquaticEntity
+javafx.animation.AnimationTimer <|-- littlefin.core.GameLoop
+littlefin.aquarium.Catalog +.. littlefin.aquarium.Catalog$Item
+javafx.application.Application <|-- littlefin.aquarium.AquariumApp
+littlefin.aquarium.AquariumApp +.. littlefin.aquarium.AquariumApp$Avatar
+javafx.application.Application <|-- littlefin.app.Main
+littlefin.scene.GameView <|.. littlefin.scene.UnderwaterScene
+@enduml

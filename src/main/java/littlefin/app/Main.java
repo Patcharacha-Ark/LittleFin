@@ -138,6 +138,9 @@ public final class Main extends Application {
             input.clear();
             gameRoot.requestFocus();
 
+            // Restore ambience for the current surface location.
+            manager.startSurfaceAmbience();
+
             loop.start();
         };
 

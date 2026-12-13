@@ -284,7 +284,7 @@ public final class SceneManager {
       return discoveredSpecies.size();
    }
    /** Starts surface ambience. */
-   private void startSurfaceAmbience() {
+   public void startSurfaceAmbience() {
 
       // Stop previous surface ambience first.
       SoundManager.stop("pond");
